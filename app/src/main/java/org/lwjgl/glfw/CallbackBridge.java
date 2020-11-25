@@ -45,12 +45,16 @@ public class CallbackBridge {
         sendMouseKeycode(-1, 0, false);
     }
 
-    public static void sendKeycode(int keycode, char keychar, int modifiers, boolean isDown) {
+    public static void sendKeycode(int keycode, char keychar, int scancode, int modifiers, boolean isDown) {
         DEBUG_STRING.append("KeyCode=" + keycode + ", Char=" + keychar);
         // TODO CHECK: This may cause input issue, not receive input!
+/*
         if (!nativeSendCharMods((int) keychar, modifiers) || !nativeSendChar(keychar)) {
-            nativeSendKey(keycode, 0 /* scancode */, isDown ? 1 : 0, modifiers);
+            nativeSendKey(keycode, 0, isDown ? 1 : 0, modifiers);
         }
+*/
+
+        nativeSendKeycode(keycode, keychar, scancode, isDown ? 1 : 0, modifiers);
         
         // sendData(JRE_TYPE_KEYCODE_CONTROL, keycode, Character.toString(keychar), Boolean.toString(isDown), modifiers);
     }
@@ -124,12 +128,14 @@ public class CallbackBridge {
 */
 
     public static native boolean nativeAttachThreadToOther(boolean isAndroid, boolean isUsePushPoll);
-    private static native boolean nativeSendChar(char codepoint /* int codepoint */);
+    /*
+    private static native boolean nativeSendChar(char codepoint);
     // GLFW: GLFWCharModsCallback deprecated, but is Minecraft still use?
-    private static native boolean nativeSendCharMods(int codepoint, int mods);
+    private static native boolean nativeSendCharMods(char codepoint, int mods);
+    */
     // private static native void nativeSendCursorEnter(int entered);
     private static native void nativeSendCursorPos(int x, int y);
-    private static native void nativeSendKey(int key, int scancode, int action, int mods);
+    private static native void nativeSendKeycode(int keycode, char keychar, int scancode, int action, int mods);
     private static native void nativeSendMouseButton(int button, int action, int mods);
     private static native void nativeSendScroll(double xoffset, double yoffset);
     private static native void nativeSendScreenSize(int width, int height);
