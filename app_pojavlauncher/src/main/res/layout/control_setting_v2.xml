@@ -39,7 +39,8 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:id="@+id/controlsetting_layout_size">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -76,7 +77,8 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="35dp"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:id="@+id/controlsetting_layout_mapping">
 
             <TextView
                 android:layout_width="wrap_content"
